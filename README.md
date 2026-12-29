@@ -1,93 +1,91 @@
 # VaultLog 3.0 — Personal Life Archive
 
-\<p align="center">
-&#x20; \<strong>Your life. Your memories. Your archive.\</strong>
-\</p>
+<p align="center">
+  <strong>Your life. Your memories. Your archive.</strong>
+</p>
 
-\<p align="center">
-&#x20; A private, offline-first personal archive to organize, preserve, and rediscover the important parts of your life.
-\</p>
+<p align="center">
+  A private, offline-first personal archive to organize, preserve, and rediscover the important parts of your life.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Version-3.0-blue?style=for-the-badge](https://img.shields.io/badge/Version-3.0-blue?style=for-the-badge)" alt="Version 3.0">
-&#x20; \<img src="[https://img.shields.io/badge/Platform-Web-brightgreen?style=for-the-badge](https://img.shields.io/badge/Platform-Web-brightgreen?style=for-the-badge)" alt="Web">
-&#x20; \<img src="[https://img.shields.io/badge/Storage-IndexedDB-orange?style=for-the-badge](https://img.shields.io/badge/Storage-IndexedDB-orange?style=for-the-badge)" alt="IndexedDB">
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge)" alt="License">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-3.0-blue?style=for-the-badge" alt="Version 3.0">
+  <img src="https://img.shields.io/badge/Platform-Web-brightgreen?style=for-the-badge" alt="Platform: Web">
+  <img src="https://img.shields.io/badge/Storage-IndexedDB-orange?style=for-the-badge" alt="Storage: IndexedDB">
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge" alt="License: MIT">
+</p>
 
 ---
 
 ## Overview
 
-**VaultLog** is a client-side personal life archive designed to help you store, organize, and manage your personal information in one place.
+**VaultLog** is a client-side personal life archive designed to help you store, organize, and manage the important parts of your life in one place.
 
-Instead of scattering memories, records, notes, and important details across different applications, VaultLog brings everything together in a structured and searchable digital archive.
+Instead of scattering memories, personal records, notes, and important information across different applications, VaultLog brings everything together in a structured and searchable digital archive.
 
-Built with standard web technologies, VaultLog runs directly in your browser without requiring a traditional backend server.
+Built using modern web technologies, VaultLog runs directly in your browser without requiring a traditional backend server.
 
-Version 3.0 introduces a modular project structure, improved storage architecture, private vault capabilities, and an offline-ready Progressive Web App experience.
+Version 3.0 introduces a modular project architecture, an improved local storage system, private vault functionality, and an offline-ready Progressive Web App (PWA) experience.
 
 ## Features
 
 ### Personal Archive
-
 - Organize personal information into dedicated categories.
 - Create, edit, and manage archive entries.
 - Attach cover images to entries.
-- Discover and revisit stored information through organized views.
+- Discover and revisit information through organized views.
 - Navigate your archive using saved views and application navigation.
 
 ### Data Management
-
-- Browser-based persistent storage using IndexedDB.
-- Automatic application state snapshots.
+- Persistent browser storage using IndexedDB.
+- Application state snapshots.
 - Data export and backup support.
 - Migration support for application updates.
 - No mandatory account registration or backend database.
 
 ### Privacy & Security
-
-- Client-side architecture.
+- Client-side application architecture.
 - Private vault functionality.
-- Password-based encryption using Web Crypto API.
-- PBKDF2 key derivation.
+- Password-based encryption using the Web Crypto API.
+- PBKDF2-based key derivation.
 - AES-GCM authenticated encryption.
-- Personal archive data remains in your browser unless you explicitly export or share it.
+- Archive data stays in your browser unless you explicitly export or share it.
 
 ### User Experience
-
 - Command palette with `Ctrl + K` / `Cmd + K`.
 - Responsive interface.
-- Interactive views and detail drawers.
+- Interactive archive views and detail drawers.
 - Toast notifications.
 - Offline support through a service worker.
-- Installable PWA support.
+- Installable Progressive Web App experience.
 
 ## Screenshots
 
-\<!-- Add screenshots of your application here -->
+<!-- Add application screenshots here -->
 
-\<p align="center">   \<em>Application screenshots coming soon.\</em> \</p>
+<p align="center">
+  <em>Screenshots coming soon.</em>
+</p>
 
-## Tech Stack
+## Technology Stack
 
-| Technology       | Purpose                             |
-| ---------------- | ----------------------------------- |
-| HTML5            | Application structure               |
-| CSS3             | Styling and responsive layouts      |
-| JavaScript       | Application logic and functionality |
-| IndexedDB        | Local persistent data storage       |
-| Web Crypto API   | Encryption and private vault        |
-| Service Workers  | Offline functionality               |
-| Web App Manifest | PWA installation                    |
-| Tailwind CSS     | Utility-based styling               |
-| Lucide           | Icons                               |
-| Chart.js         | Data visualization                  |
-| Google Fonts     | Typography                          |
+| Technology | Purpose |
+|:--|:--|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript | Application logic and functionality |
+| IndexedDB | Local persistent data storage |
+| Web Crypto API | Encryption and private vault |
+| Service Workers | Offline functionality |
+| Web App Manifest | PWA installation |
+| Tailwind CSS | Utility-based styling |
+| Lucide | Icons |
+| Chart.js | Data visualization |
+| Google Fonts | Typography |
 
 ## Project Structure
 
-VaultLog 3.0 uses a modular architecture to keep the application easier to understand, maintain, and extend.
+VaultLog 3.0 follows a modular architecture that separates application functionality into individual JavaScript and CSS files, making the project easier to maintain, debug, and extend.
 
 ```text
 vaultlog/
@@ -118,11 +116,11 @@ vaultlog/
 
 ### JavaScript Module Loading
 
-The JavaScript files are currently organized as numbered classic scripts.
+The JavaScript files are currently organized as numbered classic scripts and loaded sequentially.
 
-They are loaded sequentially because some modules depend on functions, variables, and application state defined by earlier scripts.
+Some modules depend on functions, variables, and application state defined by earlier scripts.
 
-**Important:** Preserve the numbered loading order when modifying `index.html` or adding new modules.
+**Important:** Preserve the existing script loading order when modifying `index.html` or adding new modules to avoid breaking application functionality.
 
 ## Getting Started
 
@@ -132,19 +130,19 @@ They are loaded sequentially because some modules depend on functions, variables
 - Python or another local HTTP server.
 - Internet connection for externally hosted libraries and fonts.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/vaultlog.git
 ```
 
-### 2. Open the project directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd vaultlog
 ```
 
-### 3. Start a local server
+### 3. Start a Local Server
 
 Using Python:
 
@@ -154,7 +152,7 @@ python -m http.server 8000
 
 ### 4. Open VaultLog
 
-Visit:
+Visit the following address in your browser:
 
 ```text
 http://localhost:8000
@@ -162,111 +160,98 @@ http://localhost:8000
 
 **Why use a local server?**
 
-VaultLog uses browser storage and service workers. Running it through HTTP rather than directly opening `index.html` using `file://` ensures these browser features work correctly.
+VaultLog uses browser storage and service workers. Running the application through a local HTTP server instead of directly opening `index.html` using `file://` ensures that these browser features work correctly.
 
-## Deploying to GitHub Pages
+## Deployment with GitHub Pages
 
-VaultLog can be hosted using GitHub Pages.
+VaultLog can be hosted for free using GitHub Pages.
 
 ### Deployment Steps
 
 1. Create a new GitHub repository named `vaultlog`.
 2. Upload all project files and folders to the repository root.
-3. Open the repository's **Settings**.
+3. Open your repository's **Settings**.
 4. Navigate to **Pages**.
-5. Under **Build and deployment**, select `Deploy from a branch`.
+5. Under **Build and deployment**, select **Deploy from a branch**.
 6. Select the `main` branch and `/ (root)` directory.
 7. Click **Save**.
 
-Once deployment is complete, your application will be available at:
+Once deployment is complete, your application will be accessible at:
 
 ```text
-https://armann9941.github.io/vaultlog/
+https://YOUR_USERNAME.github.io/vaultlog/
 ```
 
 ## Data Storage & Privacy
 
-VaultLog currently uses **IndexedDB**, a browser-native database, to store archive information locally.
+VaultLog uses **IndexedDB**, a browser-native database, to store archive information locally.
 
 This means:
 
-- Your data is stored in the browser on your device.
-- Refreshing or reopening the application does not normally erase saved records.
-- GitHub Pages only hosts the application files; it does not store your personal archive data.
+- Your archive data is stored in the browser on your device.
+- Saved records normally persist between browser sessions.
+- GitHub Pages hosts the application files, not your personal archive data.
 - Different browsers and devices do not automatically share the same archive.
 - Clearing browser data may permanently remove locally stored information.
 
 ### Backup Recommendations
 
-Export your archive regularly and keep backups in a secure location.
+Regularly export your archive and keep backups in a secure location.
 
-Never commit personal archive exports, passwords, encryption keys, or other sensitive information to a public GitHub repository.
+**Never commit personal archive exports, passwords, encryption keys, or other sensitive information to a public GitHub repository.**
 
 ### Cloud Storage
 
-Cloud synchronization is not currently provided by the basic client-side architecture.
+Cloud synchronization is not currently included in the basic client-side architecture.
 
-Future integrations could support optional synchronization through services such as Google Drive or other cloud storage providers.
+The application can be extended in the future with optional cloud storage integrations, including Google Drive and other storage providers.
 
 ## External Dependencies
 
-Some application resources are loaded from external CDNs:
+VaultLog currently loads some third-party resources through external CDNs:
 
 - Tailwind CSS
 - Lucide
 - Chart.js
 - Google Fonts
 
-An internet connection is required to load these external resources unless they are subsequently bundled or cached locally.
+An internet connection is required to load these resources unless they are bundled locally or successfully cached by the service worker.
 
-## Development Notes
+## Development Guidelines
 
-When contributing or modifying VaultLog:
+When modifying or extending VaultLog:
 
-1. Keep the existing JavaScript loading order intact.
-2. Avoid duplicating shared application functions.
-3. Maintain compatibility with existing IndexedDB data.
-4. Test storage operations before modifying database structures.
-5. Verify private vault encryption and decryption functionality.
-6. Test service worker updates and offline behavior.
-7. Keep personal data and private exports out of version control.
-
-## Roadmap
-
-Potential future improvements:
-
-- [ ] Optional cloud backup and synchronization.
-- [ ] Google Drive integration.
-- [ ] Cross-device archive synchronization.
-- [ ] Improved backup and restore system.
-- [ ] More archive categories and customization.
-- [ ] Advanced search and filtering.
-- [ ] Enhanced privacy and security controls.
-- [ ] Improved mobile experience.
-- [ ] Additional data visualization and archive insights.
+1. Preserve the existing JavaScript loading order.
+2. Keep application functionality organized into appropriate modules.
+3. Avoid duplicating shared functions and application logic.
+4. Maintain compatibility with existing IndexedDB data.
+5. Test storage operations when modifying database structures.
+6. Verify private vault encryption and decryption functionality.
+7. Test service worker updates and offline behavior.
+8. Keep personal information and private exports out of version control.
 
 ## Contributing
 
-Contributions, suggestions, and bug reports are welcome.
+Suggestions, improvements, and bug reports are welcome.
 
 If you would like to contribute:
 
 1. Fork this repository.
-2. Create a new feature branch.
+2. Create a feature branch.
 3. Make your changes.
 4. Test the application locally.
-5. Submit a pull request with a description of your changes.
+5. Submit a pull request describing your changes.
 
 ## License
 
 This project is distributed under the MIT License.
 
-See the `LICENSE` file for details.
+See the `LICENSE` file for complete license information.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>VaultLog 3.0\</strong>
-&#x20; \<br>
-&#x20; Preserve what matters. Organize your life.
-\</p>
+<p align="center">
+  <strong>VaultLog 3.0</strong>
+  <br>
+  Preserve what matters. Organize your life.
+</p>
