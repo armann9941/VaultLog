@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultLog 3.0 — The Ultimate Personal Life Archive</title>
+
+  <!-- Inline PWA Web App Manifest -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0b0d12" />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <script src="./js/tailwind-config.js"></script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen antialiased flex">
+
+  <!-- ===================== MOBILE SIDEBAR BACKDROP ===================== -->
+  <div id="mobileSidebarBackdrop" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden lg:hidden"></div>
+
+  <!-- ===================== SIDEBAR NAVIGATION ===================== -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 glass border-y-0 border-l-0 rounded-none flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <!-- Brand -->
+    <div class="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.06] flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 text-white">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-base tracking-tight leading-none flex items-center gap-1.5">
+            VaultLog <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 dark:text-emerald-300">3.0</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">Personal Life Archive</p>
+        </div>
+      </div>
+      <button id="closeSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Command Palette Hint -->
+    <div class="px-3 pt-3">
+      <button id="openCmdBtn" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.09] text-slate-500 dark:text-zinc-400 border border-slate-200/80 dark:border-white/[0.06] transition">
+        <span class="inline-flex items-center gap-2"><i data-lucide="search" class="w-3.5 h-3.5"></i> Quick Jump...</span>
+        <kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/80 dark:bg-white/10 text-slate-600 dark:text-zinc-300">⌘K</kbd>
+      </button>
+    </div>
+
+    <!-- Scrollable Nav Items -->
+    <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5 text-sm"></nav>
+
+    <!-- Bottom Quick Controls -->
+    <div class="p-3 border-t border-slate-200/80 dark:border-white/[0.06] flex items-center gap-2">
+      <button id="themeToggleBtn" type="button" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] transition">
+        <i id="themeIcon" data-lucide="sun" class="w-3.5 h-3.5"></i>
+        <span id="themeLabel">Light Mode</span>
+      </button>
+      <button id="quickExportBtn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] transition" title="Quick JSON Backup">
+        <i data-lucide="download" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN COLUMN ===================== -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-h-screen w-full overflow-x-hidden">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 glass border-x-0 border-t-0 rounded-none">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-white/[0.06]">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="pageTitle" class="font-display font-bold text-base sm:text-lg truncate">Dashboard</h2>
+            <p id="pageSubtitle" class="text-[11px] text-slate-500 dark:text-zinc-400 hidden sm:block truncate">Your visual personal life archive</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="randomHeaderBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            <span>Surprise Me</span>
+          </button>
+          <button id="addEntryBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400 shadow-lg shadow-indigo-500/25 transition active:scale-95">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Entry</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Mount Point -->
+    <main id="mainView" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1"></main>
+  </div>
+
+  <!-- ===================== COMMAND PALETTE (Cmd/Ctrl + K) ===================== -->
+  <div id="cmdModal" class="fixed inset-0 z-[70] hidden items-start justify-center pt-[12vh] p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass w-full max-w-xl rounded-2xl overflow-hidden animate-modal bg-white dark:bg-[#12151e] border border-indigo-500/30 shadow-2xl">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-white/[0.08]">
+        <i data-lucide="search" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+        <input id="cmdInput" type="text" placeholder="Type a command, view, or entry title..." class="flex-1 bg-transparent text-sm focus:outline-none placeholder:text-slate-400" autocomplete="off" />
+        <kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 text-slate-500">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="max-h-80 overflow-y-auto p-2 space-y-1 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ===================== ADD / EDIT ENTRY MODAL ===================== -->
+  <div id="entryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass w-full max-w-2xl rounded-2xl overflow-hidden animate-modal max-h-[92vh] flex flex-col bg-white dark:bg-[#12151e]">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
+        <h3 id="entryModalTitle" class="font-display font-bold text-lg">Add Entry</h3>
+        <button id="closeEntryModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="entryForm" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="fId" />
+
+        <!-- Title + Auto Cover Search -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+          <div class="sm:col-span-8 space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Title *</label>
+              <div class="flex gap-2">
+                <input id="fTitle" type="text" required placeholder="e.g., Interstellar, Elden Ring, Dune, Ramen..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+                <button id="findCoverBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Find Cover</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Category</label>
+                <select id="fCategory" class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Status</label>
+                <select id="fStatus" class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Wishlist">Wishlist</option>
+                  <option value="Dropped">Dropped</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cover Preview -->
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Cover Preview</label>
+            <div class="relative w-full h-28 rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-200 dark:bg-[#0b0d12] flex items-center justify-center">
+              <img id="fCoverPreview" src="" alt="" class="w-full h-full object-cover hidden" />
+              <span id="fCoverPlaceholder" class="text-2xl opacity-50">🖼️</span>
+              <button id="removeCoverBtn" type="button" class="hidden absolute top-1.5 right-1.5 p-1 rounded-full bg-black/70 text-white hover:bg-rose-600 transition" title="Remove cover">
+                <i data-lucide="x" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cover Discovery Picker Gallery -->
+        <div id="coverDiscoveryPanel" class="hidden p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-indigo-500/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              Cover Suggestions
+            </span>
+            <button id="closeDiscoveryPanel" type="button" class="text-xs text-slate-400 hover:text-white">Hide</button>
+          </div>
+          <div id="coverDiscoveryGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto"></div>
+        </div>
+
+        <!-- Manual URL + Compressed Local Upload -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-8">
+            <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Cover Image URL (manual)</label>
+            <input id="fCoverUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            <input id="fCoverAttribution" type="hidden" />
+          </div>
+          <div class="sm:col-span-4 flex flex-col justify-end">
+            <label class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 hover:bg-slate-300 dark:bg-white/[0.07] dark:hover:bg-white/[0.14] cursor-pointer transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Upload (Compressed)</span>
+              <input id="fCoverUpload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Rating, Start Date, Completion Date, Progress -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Rating</label>
+            <div id="fStarPicker" class="flex items-center gap-0.5 py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10"></div>
+            <input id="fRating" type="hidden" value="5" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Start Date</label>
+            <input id="fStartDate" type="date" class="w-full px-2.5 py-2 rounded-xl text-xs bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Completed Date</label>
+            <input id="fEndDate" type="date" class="w-full px-2.5 py-2 rounded-xl text-xs bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Progress (%)</label>
+            <input id="fProgress" type="number" min="0" max="100" value="0" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10" />
+          </div>
+        </div>
+
+        <!-- Tags & Checkboxes -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div class="sm:col-span-7">
+            <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Tags (comma-separated)</label>
+            <input id="fTags" type="text" placeholder="Co-op, Favorite, Weekend, Classic" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10" />
+          </div>
+          <div class="sm:col-span-5 flex items-center gap-4 pt-4 text-xs font-medium">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="fFavorite" type="checkbox" class="rounded accent-amber-500" />
+              <span>Favorite ★</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="fPinned" type="checkbox" class="rounded accent-indigo-500" />
+              <span>Pinned 📌</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div>
+          <label class="block text-xs font-medium text-slate-600 dark:text-zinc-300 mb-1">Personal Notes / Review</label>
+          <textarea id="fNotes" rows="3" placeholder="What made this memorable?" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-end gap-2">
+          <button id="cancelEntryModal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/10">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/25">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== SLIDE-OVER DETAIL DRAWER ===================== -->
+  <div id="detailDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <aside class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-lg glass border-y-0 border-r-0 rounded-none bg-white dark:bg-[#12151e] flex flex-col overflow-hidden">
+      <div id="drawerBody" class="flex-1 overflow-y-auto"></div>
+    </aside>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] hidden glass px-4 py-2.5 rounded-xl shadow-2xl border border-indigo-500/30 flex items-center gap-2 text-xs sm:text-sm font-medium bg-white dark:bg-[#181c28]">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="./js/01-utilities--xss-escape-toast-svg-fallback-mark.js"></script>
+<script src="./js/02-indexeddb-storage-layer-v2-with-snapshots-sav.js"></script>
+<script src="./js/03-core-categories-sample-data.js"></script>
+<script src="./js/04-modular-cover-image-discovery-service.js"></script>
+<script src="./js/05-web-crypto-private-vault-pbkdf2---aes-gcm---t.js"></script>
+<script src="./js/06-application-state-snapshots.js"></script>
+<script src="./js/07-navigation-saved-views.js"></script>
+<script src="./js/08-command-palette-cmd-ctrl---k.js"></script>
+<script src="./js/09-rendering-views.js"></script>
+<script src="./js/10-entry-modal-cover-discovery-detail-drawer-wit.js"></script>
+<script src="./js/11-bootstrap-migration-offline-pwa-hook.js"></script>
+</body>
+</html>

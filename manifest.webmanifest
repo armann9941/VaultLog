@@ -1,0 +1,8 @@
+{
+  "name": "VaultLog 3.0",
+  "short_name": "VaultLog",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#6366f1"
+}
